@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin — Edir Contributions</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="wrap wide">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Committee Dashboard</div>
+      <h1 id="edirName">Edir</h1>
+    </div>
+    <button class="link-btn" id="logoutBtn" style="display:none;">Log out</button>
+  </header>
+
+  <!-- Login gate -->
+  <div class="ledger" id="loginCard">
+    <h2>Admin sign-in</h2>
+    <p class="hint">Enter the admin password to manage members and view collections.</p>
+    <div id="loginError"></div>
+    <label class="field" for="pwInput">Password</label>
+    <input type="text" id="pwInput" />
+    <button id="loginBtn">Sign in</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" style="display:none;">
+    <div class="summary-cards" id="summaryCards"></div>
+
+    <div class="ledger">
+      <div class="toolbar">
+        <h2 style="margin:0;">Members</h2>
+        <button class="gold" id="addMemberBtn">+ Add member</button>
+      </div>
+      <div id="tableError"></div>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Monthly</th>
+            <th>Status</th>
+            <th>Since</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="memberRows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit member modal -->
+<div class="modal-overlay" id="memberModal" style="display:none;">
+  <div class="modal">
+    <h3 id="modalTitle">Add member</h3>
+    <input type="hidden" id="editId" />
+    <label class="field">Full name</label>
+    <input type="text" id="mFullName" />
+    <label class="field">Phone (09xxxxxxxx)</label>
+    <input type="tel" id="mPhone" />
+    <label class="field">Email (optional)</label>
+    <input type="email" id="mEmail" />
+    <label class="field">Monthly contribution (ETB)</label>
+    <input type="number" id="mAmount" min="1" />
+    <label class="field">Member since (month)</label>
+    <input type="month" id="mJoin" />
+    <div id="modalError"></div>
+    <div class="modal-actions">
+      <button class="link-btn" id="modalCancel">Cancel</button>
+      <button class="gold" id="modalSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Member detail modal (contribution history + mark cash paid) -->
+<div class="modal-overlay" id="detailModal" style="display:none;">
+  <div class="modal" style="max-width:480px;">
+    <h3 id="detailName">Member</h3>
+    <div id="detailMonths" style="max-height:320px; overflow-y:auto;"></div>
+    <div class="modal-actions">
+      <button class="link-btn" id="detailClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>

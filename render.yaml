@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: edir-chapa
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: EDIR_NAME
+        value: Abay Edir
+      - key: CURRENCY
+        value: ETB
+      - key: CHAPA_SECRET_KEY
+        sync: false
+      - key: CHAPA_WEBHOOK_SECRET
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: APP_BASE_URL
+        sync: false

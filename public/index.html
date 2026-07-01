@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Edir Contributions</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Monthly Contribution Register</div>
+      <h1 id="edirName">Edir</h1>
+    </div>
+    <div class="sub" id="todayLabel"></div>
+  </header>
+
+  <!-- Step 1: find yourself -->
+  <div class="ledger" id="lookupCard">
+    <h2>Find your record</h2>
+    <p class="hint">Enter the phone number registered with your Edir to see your contribution history.</p>
+    <div id="lookupError"></div>
+    <label class="field" for="phoneInput">Phone number</label>
+    <input type="tel" id="phoneInput" placeholder="09xxxxxxxx" autocomplete="tel" />
+    <button id="lookupBtn">Find my record</button>
+  </div>
+
+  <!-- Step 2: ledger of months -->
+  <div class="ledger" id="ledgerCard" style="display:none;">
+    <h2 id="memberName">—</h2>
+    <p class="hint">Tick the months you want to pay now, then continue to Chapa to complete payment.</p>
+    <div id="payError"></div>
+    <div class="months" id="monthsList"></div>
+    <div class="total-bar">
+      <div>
+        <div class="label">Selected total</div>
+        <div class="value" id="totalValue">0 ETB</div>
+      </div>
+      <button class="gold" id="payBtn" disabled>Pay with Chapa</button>
+    </div>
+  </div>
+
+  <div class="empty-state" id="allPaidState" style="display:none;">
+    🎉 You are fully paid up — nothing owed right now.
+  </div>
+
+  <footer class="note">Secured by Chapa · Ethiopia's payment gateway</footer>
+</div>
+
+<script src="/js/member.js"></script>
+</body>
+</html>
