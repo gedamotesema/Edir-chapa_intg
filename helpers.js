@@ -1,4 +1,4 @@
-// Month helpers. We represent months as "YYYY-MM" strings throughout the app.
+
 
 function monthKey(date) {
   const y = date.getFullYear();
@@ -10,8 +10,7 @@ function currentMonthKey() {
   return monthKey(new Date());
 }
 
-// Returns an array of "YYYY-MM" strings from `startMonthKey` up to and
-// including the current month (inclusive), in order.
+
 function monthsBetween(startMonthKey) {
   const [sy, sm] = startMonthKey.split("-").map(Number);
   const start = new Date(sy, sm - 1, 1);
